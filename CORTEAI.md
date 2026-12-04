@@ -39,6 +39,24 @@ App: **http://localhost:4007**
 
 Atenção: o Postiz usa token OAuth de usuário (59 dias, renovado sozinho), não o token de usuário do sistema `chatbotx-system`. **Nunca** "Anular tokens" do usuário do sistema: derruba o WhatsApp do app.
 
+## Canais conectados
+
+| Canal | Como |
+|---|---|
+| Instagram @corteai_app | Instagram (Facebook Business), app ChatbotX, só empresa `corteai` |
+| Facebook Página "Corteai app" | Facebook Page. Exigiu caso de uso **Gerenciar tudo na sua Página** no app ChatbotX + permissões `pages_manage_posts`, `pages_manage_engagement`, `read_insights`, `pages_read_user_content` |
+| Threads | Caso de uso adicionado (Threads App ID `4181828125460258`). **Bloqueado**: Threads exige redirect HTTPS (localhost recusado) |
+
+TikTok e Threads precisam de URL pública HTTPS (Cloudflare Tunnel nomeado) — `FRONTEND_URL`/`MAIN_URL` mudam junto.
+
+## Agentes via MCP (Claude / Grok)
+
+O Postiz expõe um servidor MCP: `http://localhost:4007/api/mcp/<API_KEY>` (chave em Settings → Public API). Ferramentas: `integrationList`, `integrationSchedulePostTool`, `postsListTool`, `deletePostTool`, `integrationAnalyticsTool`, `postAnalyticsTool`, `uploadFromUrlTool`, `mediaListTool`, `generateImageTool`/`generateVideoTool` (usam OpenAI interna do Postiz), etc.
+
+- **Claude Code**: registrado no escopo de usuário como `postiz` (`claude mcp get postiz`). Remover: `claude mcp remove postiz -s user`.
+- **Grok (xAI)**: o MCP remoto é chamado pelos servidores da xAI, então precisa da URL pública HTTPS (mesmo túnel) + crédito na API xAI.
+- A chave vai na URL: trocar em Settings → Public API se vazar, e re-registrar.
+
 ## Atualizar a partir do upstream
 
 ```bash
